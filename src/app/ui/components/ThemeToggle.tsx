@@ -1,19 +1,27 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import classNames from "classnames";
 
 type Theme = "light" | "dark";
 
 const getActiveTheme = (): Theme => {
   const chosen = document.documentElement.dataset.theme;
-  if (chosen === "light" || chosen === "dark") return chosen;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? "dark"
-    : "light";
+  
+  if (chosen === "light" || chosen === "dark") {
+    return chosen
+  }
+
+  if(window.matchMedia("(prefers-color-scheme: dark)").matches) {
+    return "dark"
+  }
+
+  return "light"
+
 };
 
 const SunIcon = () => (
-  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
     <circle cx="12" cy="12" r="4" strokeWidth="2" />
     <path
       strokeLinecap="round"
@@ -24,7 +32,7 @@ const SunIcon = () => (
 );
 
 const MoonIcon = () => (
-  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
     <path
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -37,20 +45,40 @@ const MoonIcon = () => (
 const ThemeToggle = ({ className = "" }: { className?: string }) => {
   // Unknown until mounted: the server can't see the visitor's saved or system theme
   const [theme, setTheme] = useState<Theme | null>(null);
+  const transitionTimer = useRef<number | undefined>(undefined);
 
   useEffect(() => {
-    setTheme(getActiveTheme());
+
+    const currentActiveTheme = getActiveTheme();
+
+    setTheme(currentActiveTheme);
 
     // Follow system changes while the visitor hasn't picked a theme themselves
     const media = window.matchMedia("(prefers-color-scheme: dark)");
+    // Re-read on each change: a saved choice still wins, otherwise follow the system
     const onChange = () => setTheme(getActiveTheme());
+    
     media.addEventListener("change", onChange);
-    return () => media.removeEventListener("change", onChange);
+
+    return () => {
+      media.removeEventListener("change", onChange);
+    }
+     
   }, []);
 
   const handleToggle = () => {
     const next: Theme = getActiveTheme() === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
+    const root = document.documentElement;
+
+    // Fade colours for this switch only (see .theme-transition in globals.css)
+    root.classList.add("theme-transition");
+    window.clearTimeout(transitionTimer.current);
+    transitionTimer.current = window.setTimeout(
+      () => root.classList.remove("theme-transition"),
+      350
+    );
+
+    root.dataset.theme = next;
     try {
       localStorage.setItem("theme", next);
     } catch {
@@ -68,7 +96,10 @@ const ThemeToggle = ({ className = "" }: { className?: string }) => {
       onClick={handleToggle}
       aria-label={label}
       title={label}
-      className={`w-9 h-9 flex items-center justify-center rounded-full text-muted transition-colors hover:text-accent hover:bg-accent/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent ${className}`}
+      className={classNames(
+        "w-8 h-8 flex items-center justify-center rounded-full border border-line text-foreground transition-colors hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent",
+        className
+      )}
     >
       {theme === "dark" && <SunIcon />}
       {theme === "light" && <MoonIcon />}

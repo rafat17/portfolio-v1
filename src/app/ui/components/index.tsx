@@ -2,17 +2,21 @@ import { createPortal } from "react-dom";
 import { IMobileNavMenu, IButton } from "@/app/utilities/interfaces";
 
 export const HamburgerIconButton = ({ onClick }: IButton) => (
-  <div className="md:hidden">
+  // Same 32px box as the theme toggle beside it, so the two line up exactly
+  <div className="md:hidden flex">
     <button
+      type="button"
       onClick={onClick}
       id="menu-button"
-      className="text-muted hover:text-accent transition-colors focus:outline-none"
+      aria-label="Open menu"
+      className="w-8 h-8 flex items-center justify-center text-muted hover:text-accent transition-colors focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-md"
     >
       <svg
-        className="w-8 h-8"
+        className="w-8 h-8 block"
         fill="none"
         stroke="currentColor"
         viewBox="0 0 24 24"
+        aria-hidden="true"
       >
         <path
           strokeLinecap="round"
