@@ -210,30 +210,14 @@ const SkillRow = ({ heading, icon, skills }: ISkillCard) => {
   );
 };
 
-// Fallback rows, used until sub-headings are added to the Skills document in Sanity Studio.
-const DEFAULT_SKILL_GROUPS: ISkillCard[] = [
-  {
-    heading: "Languages",
-    icon: "braces",
-    skills: ["TypeScript", "JavaScript (ES6+)", "HTML", "CSS", "SASS"],
-  },
-  {
-    heading: "Frameworks",
-    icon: "layers",
-    skills: ["React.js", "Next.js", "Node.js", "Tailwind CSS"],
-  },
-  {
-    heading: "Testing & tools",
-    icon: "wrench",
-    skills: ["Jest", "GitHub", "Postman"],
-  },
-];
-
 export const AboutSection = async () => {
+
   const [{ data }, { data: skillGroupData }] = await Promise.all([
     sanityFetch({ query: ABOUT_QUERY }),
     sanityFetch({ query: SKILL_GROUPS_QUERY }),
   ]);
+
+  
   const { description, header } = data;
 
   // Sub-headings from the Skills document in Sanity; see pickIcon for the icon
