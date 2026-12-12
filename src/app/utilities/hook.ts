@@ -28,6 +28,12 @@ export const useBodyScrollLock = (isMenuOpen: boolean = false) => {
       document.body.style.width = originalStyles.width || "";
       document.body.style.height = originalStyles.height || "";
       document.body.style.top = originalStyles.top || "";
+      // Pinning the body reset the page to the top: put the reader back where they
+      // were, at once (not smooth-scrolled). A section link tapped in the menu then
+      // scrolls on from here.
+      if (isMenuOpen) {
+        window.scrollTo({ top: scrollY, behavior: "instant" });
+      }
     };
   }, [isMenuOpen]);
 };

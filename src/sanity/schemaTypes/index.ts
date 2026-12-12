@@ -2,6 +2,7 @@ import { type SchemaTypeDefinition } from "sanity";
 import headerTitle from "./utilities/headerTitle";
 import introType from "./introType";
 import aboutType from "./aboutType";
+import skillsType from "./skillsType";
 import careerTimelineType from "./careerTimelineType";
 import projectsType from "./projectsType";
 import contactType from "./contactType";
@@ -20,6 +21,7 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     linkObject,
     introType,
     aboutType,
+    skillsType,
     careerTimelineType,
     projectsType,
     contactType,

@@ -3,14 +3,70 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Light (Crimson): warm white with a deep red accent (RGB channels so Tailwind opacity modifiers work) */
+  --background: 251 247 245;
+  --foreground: 34 17 15;
+  --muted: 92 69 65;
+  --accent: 179 18 46;
+  --on-accent: 253 252 251;
+  --border: 208 202 199;
+  --chip: 236 231 229;
+  --chip-foreground: 77 63 61;
+  --surface: 253 251 250;
+  /* Intro splash: curtain behind the RA monogram, and the letters' faint starting colour */
+  --curtain: 244 239 236;
+  --ghost: 228 221 218;
+  /* Contact panel: dark block on the light page */
+  --panel: 34 17 15;
+  --panel-foreground: 251 247 245;
+  --panel-muted: 217 207 204;
+  --panel-accent: 255 122 138;
+  --on-panel-accent: 20 10 9;
+  color-scheme: light;
+}
+
+/* Dark (Crimson): black with soft white text and a pink-red accent.
+   Applied when the visitor picks dark with the nav toggle (data-theme="dark"),
+   or when their system is dark and they haven't picked light. */
+:root[data-theme="dark"] {
+  --background: 0 0 0;
+  --foreground: 240 236 234;
+  --muted: 168 163 161;
+  --accent: 255 122 138;
+  --on-accent: 20 10 9;
+  --border: 59 52 50;
+  --chip: 32 25 24;
+  --chip-foreground: 195 190 188;
+  --surface: 21 14 13;
+  --curtain: 9 4 4;
+  --ghost: 32 25 24;
+  --panel: 28 20 19;
+  --panel-foreground: 240 236 234;
+  --panel-muted: 168 163 161;
+  --panel-accent: 255 122 138;
+  --on-panel-accent: 20 10 9;
+  color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  :root:not([data-theme="light"]) {
+    --background: 0 0 0;
+    --foreground: 240 236 234;
+    --muted: 168 163 161;
+    --accent: 255 122 138;
+    --on-accent: 20 10 9;
+    --border: 59 52 50;
+    --chip: 32 25 24;
+    --chip-foreground: 195 190 188;
+    --surface: 21 14 13;
+    --curtain: 9 4 4;
+    --ghost: 32 25 24;
+    --panel: 28 20 19;
+    --panel-foreground: 240 236 234;
+    --panel-muted: 168 163 161;
+    --panel-accent: 255 122 138;
+    --on-panel-accent: 20 10 9;
+    color-scheme: dark;
   }
 }
 
@@ -28,8 +84,194 @@
   font-style: normal;
 }
 
+/* Nav links land each section just below the fixed navbar (h-14 = 3.5rem) */
+section[id] {
+  scroll-margin-top: 3.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Short colour fade while switching theme; ThemeToggle adds this class
+     for the switch and removes it right after, so hovers stay instant. */
+  html.theme-transition,
+  html.theme-transition *,
+  html.theme-transition *::before,
+  html.theme-transition *::after {
+    transition-property: background-color, color, border-color, fill, stroke,
+      box-shadow !important;
+    transition-duration: 300ms !important;
+    transition-timing-function: ease !important;
+    transition-delay: 0s !important;
+  }
+}
+
 body {
-  color: var(--foreground);
-  background: var(--background);
+  color: rgb(var(--foreground));
+  background: rgb(var(--background));
   font-family: 'Inter', Arial, Helvetica, sans-serif;
+}
+
+/* ---- Intro splash (SplashScreen.tsx), from the "RA monogram" loader design ----
+   0.15s  accent arc sweeps once around the mark (2.1s)
+   0.2s   "RA" inks in from the ghost colour, left to right (2.1s)
+   exit   (once the intro has played and the page has loaded; SplashScreen adds .is-exiting)
+          mark shrinks away (0.45s), curtain lifts 0.3s later (0.8s),
+          navbar, heading, subtitle, strip appear from 0.7s after the exit starts, 0.15s apart (0.7s each) */
+@keyframes splash-spin {
+  0% { opacity: 0; transform: rotate(-90deg); }
+  12% { opacity: 1; }
+  82% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(630deg); }
+}
+@keyframes splash-ink {
+  from { fill: rgb(var(--ghost)); }
+  to { fill: rgb(var(--foreground)); }
+}
+@keyframes splash-sweep {
+  from { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+  to { -webkit-mask-position: 0 0; mask-position: 0 0; }
+}
+@keyframes splash-mark-out {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(0.94); }
+}
+@keyframes splash-lift {
+  from { transform: translateY(0); }
+  to { transform: translateY(-100%); }
+}
+@keyframes splash-fade-out {
+  to { opacity: 0; }
+}
+@keyframes splash-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes splash-nav-in {
+  from { opacity: 0; transform: translateY(-12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes splash-reveal {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+.splash-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(var(--curtain));
+}
+.splash-monogram {
+  position: relative;
+  width: 168px;
+  height: 168px;
+}
+.splash-monogram svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.splash-arc {
+  opacity: 0;
+  animation: splash-spin 2.1s cubic-bezier(0.45, 0.05, 0.25, 1) 0.15s forwards;
+}
+.splash-arc circle {
+  fill: none;
+  stroke: rgb(var(--accent));
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 150 403;
+}
+.splash-letters {
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 76px;
+  font-weight: 700;
+  letter-spacing: -3px;
+  fill: rgb(var(--ghost));
+  animation: splash-ink 2.1s cubic-bezier(0.4, 0, 0.6, 1) 0.2s forwards;
+}
+.splash-sweep {
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 40%, rgba(0, 0, 0, 0.25) 60%, rgba(0, 0, 0, 0.25) 100%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 40%, rgba(0, 0, 0, 0.25) 60%, rgba(0, 0, 0, 0.25) 100%);
+  -webkit-mask-size: 250% 100%;
+  mask-size: 250% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 100% 0;
+  mask-position: 100% 0;
+  animation: splash-sweep 2.1s cubic-bezier(0.4, 0, 0.6, 1) 0.2s forwards;
+}
+.splash-curtain.is-exiting .splash-mark {
+  animation: splash-mark-out 0.45s ease forwards;
+}
+.splash-curtain.is-exiting {
+  animation: splash-lift 0.8s cubic-bezier(0.76, 0, 0.24, 1) 0.3s forwards;
+}
+/* The navbar and hero parts wait under the curtain, then appear one after another
+   as it lifts, 0.15s apart: navbar, heading, subtitle (with the buttons),
+   highlights strip below the grey line */
+html[data-splash="on"] #site-nav,
+html[data-splash="on"] #home > div > * {
+  opacity: 0;
+}
+html[data-splash="exit"] #site-nav {
+  animation: splash-nav-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.7s both;
+}
+html[data-splash="exit"] #home > div > * {
+  animation: splash-reveal 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.85s both;
+}
+html[data-splash="exit"] #home > div > p,
+html[data-splash="exit"] #home > div > div {
+  animation-delay: 1s;
+}
+html[data-splash="exit"] #home > div > dl {
+  animation-delay: 1.15s;
+}
+/* The hero's "→ Growing into full-stack" arrow stays still until the intro has fully
+   finished; its own 2.5s delay then starts counting, so it first moves a few seconds
+   after the page appears */
+html[data-splash] .hero-arrow {
+  animation: none;
+}
+
+/* Reduced motion: no arc or sweep, letters already inked, quick fades instead of the lift */
+@media (prefers-reduced-motion: reduce) {
+  .splash-arc {
+    display: none;
+  }
+  .splash-letters {
+    fill: rgb(var(--foreground));
+    animation: none;
+  }
+  .splash-sweep {
+    -webkit-mask-image: none;
+    mask-image: none;
+    animation: none;
+  }
+  .splash-curtain.is-exiting .splash-mark {
+    animation: splash-mark-out 0.3s ease forwards;
+  }
+  .splash-curtain.is-exiting {
+    animation: splash-fade-out 0.4s ease 0.2s forwards;
+  }
+  html[data-splash="exit"] #site-nav {
+    animation: splash-fade-in 0.4s ease 0.3s both;
+  }
+  html[data-splash="exit"] #home > div > * {
+    animation: splash-fade-in 0.4s ease 0.38s both;
+  }
+  html[data-splash="exit"] #home > div > p,
+  html[data-splash="exit"] #home > div > div {
+    animation-delay: 0.46s;
+  }
+  html[data-splash="exit"] #home > div > dl {
+    animation-delay: 0.54s;
+  }
 }
