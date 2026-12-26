@@ -1,5 +1,5 @@
 import classNames from "classnames";
-import { sanityFetch } from "@/sanity/lib/live";
+import { sanityFetch } from "@/sanity/lib/fetch";
 import { PROJECTS_QUERY } from "@/sanity/schemaTypes/queries";
 import { IProjectItem } from "../utilities/interfaces";
 import SectionHeading from "./components/SectionHeading";

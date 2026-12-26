@@ -15,7 +15,7 @@ const ResumeButton = ({
   label = "Resume",
 }: IResumeButton) => {
   return (
-    <Button className={className} href={downloadUrl}>
+    <Button className={className} href={downloadUrl} prefetch={false}>
       <span>{label}</span>
       <svg
         className="w-3.5 h-3.5"

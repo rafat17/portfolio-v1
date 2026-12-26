@@ -1,4 +1,4 @@
-import { sanityFetch } from "@/sanity/lib/live";
+import { sanityFetch } from "@/sanity/lib/fetch";
 import Link from "next/link";
 import ResumeButton from "./components/ResumeButton";
 import MobileMenu from "./components/MobileMenu";
@@ -51,7 +51,7 @@ const NavBar = async () => {
               <div className="flex items-center gap-2.5 ml-1">
                 {resumeDownloadUrl && (
                   <ResumeButton
-                    downloadUrl="/resume"
+                    downloadUrl="/resume.pdf"
                     className="inline-flex items-center gap-1.5 bg-foreground text-background text-xs font-semibold py-2 px-3.5 rounded-md transition-colors hover:bg-accent hover:text-on-accent"
                   />
                 )}

@@ -166,7 +166,7 @@ const MobileMenu = ({ resumeDownloadUrl, label1, label2 }: IMobileMenu) => {
             >
               {resumeDownloadUrl && (
                 <ResumeButton
-                  downloadUrl="/resume"
+                  downloadUrl="/resume.pdf"
                   label="Download my resume"
                   className="w-full min-h-12 inline-flex items-center justify-center gap-2 rounded-md bg-foreground text-background text-base font-semibold transition-colors duration-300 ease-out hover:bg-accent hover:text-on-accent"
                 />
