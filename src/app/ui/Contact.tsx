@@ -1,4 +1,4 @@
-import { sanityFetch } from "@/sanity/lib/live";
+import { sanityFetch } from "@/sanity/lib/fetch";
 import { CONTACT_QUERY } from "@/sanity/schemaTypes/queries";
 
 interface IContactContent {

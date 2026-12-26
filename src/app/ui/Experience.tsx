@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { sanityFetch } from "@/sanity/lib/live";
+import { sanityFetch } from "@/sanity/lib/fetch";
 import { CAREER_QUERY } from "@/sanity/schemaTypes/queries";
 import { IExperienceItem } from "../utilities/interfaces";
 import { convertToDateFormat } from "../utilities/helpers";

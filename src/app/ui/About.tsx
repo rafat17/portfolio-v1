@@ -1,4 +1,4 @@
-import { sanityFetch } from "@/sanity/lib/live";
+import { sanityFetch } from "@/sanity/lib/fetch";
 import { ABOUT_QUERY, SKILL_GROUPS_QUERY } from "@/sanity/schemaTypes/queries";
 import SectionHeading from "./components/SectionHeading";
 

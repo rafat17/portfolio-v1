@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { SanityLive } from "@/sanity/lib/live";
 // import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import SplashScreen from "./ui/components/SplashScreen";
@@ -47,7 +46,6 @@ export default function RootLayout({
             when the page's content streams in */}
         <SplashScreen />
         {children}
-        <SanityLive />
       </body>
     </html>
   );

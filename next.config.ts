@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Build plain files into out/ for GitHub Pages, which has no server
+  output: "export",
 };
 
 export default nextConfig;

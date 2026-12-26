@@ -14,6 +14,10 @@ export const dynamic = 'force-static'
 
 export { metadata, viewport } from 'next-sanity/studio'
 
+// Only /studio itself is exported; the Studio keeps its own location after the "#",
+// because GitHub Pages can't serve addresses like /studio/structure
+export const generateStaticParams = () => [{ tool: [] }]
+
 export default function StudioPage() {
-  return <NextStudio config={config} />
+  return <NextStudio config={config} history="hash" />
 }

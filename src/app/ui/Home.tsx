@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { sanityFetch } from "@/sanity/lib/live";
+import { sanityFetch } from "@/sanity/lib/fetch";
 import { INTRO_QUERY } from "@/sanity/schemaTypes/queries";
 import HeroHighlight from "./components/HeroHighlight";
 import HeroLink from "./components/HeroLink";

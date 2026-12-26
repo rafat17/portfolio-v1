@@ -1,4 +1,4 @@
-import { defineQuery } from "next-sanity";
+import { defineQuery } from "groq";
 
 export const HEADER_QUERY = defineQuery(
   `*[_type == "headerTitle"][0]{ label1, label2 }`
