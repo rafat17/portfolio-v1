@@ -2,6 +2,7 @@ import { sanityFetch } from "@/sanity/lib/live";
 import Link from "next/link";
 import ResumeButton from "./components/ResumeButton";
 import MobileMenu from "./components/MobileMenu";
+import ThemeToggle from "./components/ThemeToggle";
 import {
   HEADER_QUERY,
   LINKS_QUERY,
@@ -21,43 +22,53 @@ const NavBar = async () => {
   const resumeDownloadUrl = resumeDocument?.data?.cvFile?.asset?.url;
 
   return (
-    <nav className="fixed top-0 w-full z-40 bg-[rgba(10, 10, 10, 0.8)] backdrop-blur-lg border-b border-white/10 shadow-lg">
-      <div className="relative max-w-5xl mx-auto px-4">
-        <div className="flex justify-between items-center h-16">
+    <nav
+      id="site-nav"
+      className="fixed top-0 w-full z-40 bg-background/80 backdrop-blur-lg border-b border-line/60"
+    >
+      <div className="max-w-5xl mx-auto px-4">
+        <div className="flex justify-between items-center h-14">
           {headerDetails && (
-            <a href="#home" className="font-mono text-2xl font-bold text-white">
+            <a
+              href="#home"
+              className="font-mono text-base font-semibold tracking-tight text-foreground"
+            >
               <span>{headerDetails?.label1}</span>
-              <span className="text-blue-500">{headerDetails?.label2}</span>
+              <span className="text-accent">{headerDetails?.label2}</span>
             </a>
           )}
           {pageLinks && (
-            <div className="hidden md:flex items-center space-x-8">
+            <div className="hidden md:flex items-center gap-7">
               {pageLinks.map(({ label, url = "#" }: linkItemType) => (
                 <Link
                   key={label}
                   href={url}
-                  className="text-gray-300 font-bold hover:text-white transition-colors md:text-sm xl:text-base"
+                  className="text-sm font-semibold text-foreground/80 hover:text-accent transition-colors"
                 >
                   {label}
                 </Link>
               ))}
-              <ResumeButton
-                downloadUrl="/resume"
-                className="hidden mx-[28px] my-[12px] border border-blue-500/50 text-blue-500 py-2 px-4 rounded text-sm transition-all duration-200 
-                 hover:-translate-y-0.5 hover:shadow-[0_0_15px_rgba(59, 130, 246, 0.2)] hover:bg-blue-500 hover:text-white md:block xl:hidden"
-              />
+              <div className="flex items-center gap-2.5 ml-1">
+                {resumeDownloadUrl && (
+                  <ResumeButton
+                    downloadUrl="/resume"
+                    className="inline-flex items-center gap-1.5 bg-foreground text-background text-xs font-semibold py-2 px-3.5 rounded-md transition-colors hover:bg-accent hover:text-on-accent"
+                  />
+                )}
+                <ThemeToggle />
+              </div>
             </div>
           )}
-          <MobileMenu resumeDownloadUrl={resumeDownloadUrl} />
+          <div className="flex items-center gap-2 md:hidden">
+            <ThemeToggle />
+            <MobileMenu
+              resumeDownloadUrl={resumeDownloadUrl}
+              label1={headerDetails?.label1}
+              label2={headerDetails?.label2}
+            />
+          </div>
         </div>
       </div>
-      {resumeDownloadUrl && (
-        <ResumeButton
-          downloadUrl="/resume"
-          className="hidden absolute top-0 right-0 mx-[28px] my-[12px] border border-blue-500/50 text-blue-500 py-2 px-4 rounded text-sm transition-all duration-200 
-                 hover:-translate-y-0.5 hover:shadow-[0_0_15px_rgba(59, 130, 246, 0.2)] hover:bg-blue-500 hover:text-white xl:block"
-        />
-      )}
     </nav>
   );
 };

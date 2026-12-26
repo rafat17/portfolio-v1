@@ -17,7 +17,11 @@ export const RESUME_QUERY = defineQuery(`*[_type == "cvDocument"][0]{ title,
   asset -> { url }}}`);
 
 export const ABOUT_QUERY = defineQuery(
-  `*[_type == "about"]{ header, description[_type == "block"]{ children[0]{ text } }, skills_header, skills }[0]`
+  `*[_type == "about"]{ header, description[_type == "block"]{ children[]{ text, marks } }, skills_header, skills }[0]`
+);
+
+export const SKILL_GROUPS_QUERY = defineQuery(
+  `*[_type == "skills"][0].subHeadings[]{ heading, icon, skills }`
 );
 
 export const CAREER_QUERY = defineQuery(
